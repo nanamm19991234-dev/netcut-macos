@@ -1,6 +1,10 @@
+Here is a clean, professionally formatted revision of your README. It improves readability, uses standard GitHub Markdown conventions, and highlights key sections so users can quickly understand and set up the tool.
+
+---
+
 # NetCut macOS - Network Controller
 
-An interactive Python utility designed for macOS to scan the local Wi-Fi network, view connected devices, and temporarily disconnect (ARP spoof/poison) or restore network access for specific targets on the subnet.
+An interactive Python utility designed for macOS to scan the local Wi-Fi network, view connected devices, and temporarily disconnect or restore network access for specific targets on the subnet via ARP management.
 
 > [!WARNING]
 > This tool is intended for educational, testing, and authorized administrative purposes only. Do not use this tool on networks where you do not have explicit authorization to do so.
@@ -9,56 +13,68 @@ An interactive Python utility designed for macOS to scan the local Wi-Fi network
 
 ## Features
 
-- **Network Discovery**: Automatic detection of the default network interface (usually `en0`), local IP/MAC addresses, and default gateway.
-- **ARP Scanning**: Scans the subnet (e.g. `/24`) to identify active devices, displaying their IP address, MAC address, and hostname (if available via reverse DNS).
-- **Network Cutting (ARP Spoofing)**: Disconnects selected targets from the router by sending poisoned ARP responses (spoofing the gateway's MAC to `00:00:00:00:00:00`).
-- **Target Exclusion**: Automatically prevents you from cutting connection to your own machine or the router.
-- **Connection Restoration**: Resolves connection issues for targets instantly by re-broadcasting the router's correct MAC address.
-- **Tracked State**: Displays and manages lists of currently cut devices in real time.
+* **Network Discovery:** Automatic detection of the default network interface (usually en0), local IP/MAC addresses, and the default gateway.
+* **ARP Scanning:** Scans the subnet (e.g., /24) to identify active devices, displaying their IP address, MAC address, and hostname (if available via reverse DNS).
+* **Target Management:** Manages device connectivity on the local subnet by modifying ARP traffic parameters for designated targets.
+* **Target Exclusion:** Automatically prevents you from inadvertently targeting your own machine or the default router.
+* **Connection Restoration:** Instantly resolves connection states for targets by re-broadcasting the correct network routing tables.
+* **Tracked State:** Displays and manages lists of currently modified devices in real time.
 
 ---
 
 ## Prerequisites
 
-- **Operating System**: macOS (designed specifically for macOS network utility commands like `ipconfig`, `ifconfig`, and `netstat`).
-- **Python**: Python 3.x
-- **Root Privileges**: Requires `sudo` (root) to construct and send raw network packets (ARP frames).
+* **Operating System:** macOS (utilizes native network commands like ipconfig, ifconfig, and netstat).
+* **Python:** Python 3.x
+* **Root Privileges:** Requires administrative (sudo) privileges to construct and transmit raw network layer packets.
 
 ---
 
 ## Installation
 
-1. Clone or download this repository:
-   ```bash
-   git clone https://github.com/ibrahimibniwan/netcut-macos.git
-   cd netcut-macos
-   ```
+1. **Clone the repository:**
+```bash
+git clone https://github.com/ibrahimibniwan/netcut-macos.git
+cd netcut-macos
 
-2. Install the required Python dependencies:
+
+```
+
+
+
+```
+
+2. **Install dependencies:**
    ```bash
    sudo pip3 install scapy netifaces
-   ```
-   > *Note: Installing via `sudo pip3` is typically needed because the script must run under `sudo` to transmit raw network sockets, meaning the dependencies must be available to the root user.*
+   
+
+```
+
+> **Note:** Installing via sudo pip3 ensures that dependencies are available to the root environment, which is required for raw network socket access.
 
 ---
 
 ## Usage
 
-Run the script with administrative privileges:
+Run the primary script with administrative privileges:
 
 ```bash
 sudo python3 netcut.py
+
 ```
 
 ### Interactive Menu Options
 
-Upon launching, the script scans the subnet and prints all active devices. It then presents a menu:
+Upon launching, the script scans the subnet, displays active devices, and presents an interactive menu:
 
-1. **Cut device(s)**: Input the corresponding numbers from the device list (comma-separated, e.g., `1,3,5`) or type `all` to cut internet access for all devices except your own and the gateway.
-2. **Restore all cut devices**: Instantly restore network access to all currently targeted and tracked devices.
-3. **Restore specific device**: Enter an IP address manually to send ARP restoration packets.
-4. **Show current cut list**: Lists the active targets currently being spoofed.
-5. **Exit**: Stop the script. (Note: Spoofed devices will recover automatically after their ARP cache timeout, usually ~1-2 minutes, or immediately if restored before exiting).
+| Option | Action Description |
+| --- | --- |
+| **Cut device(s)** | Input specific indices from the device list (e.g., 1,3,5) or type all to target all discoverable devices except your own and the gateway. |
+| **Restore all cut devices** | Instantly restores original network access configurations for all currently tracked devices. |
+| **Restore specific device** | Enter a specific target IP address manually to broadcast standard ARP restoration data. |
+| **Show current cut list** | Displays a real-time list of active targets currently undergoing modifications. |
+| **Exit** | Terminates the application. *(Note: Targeted devices will automatically recover standard behavior after their local cache timeout, typically 1–2 minutes, or immediately if manually restored before exiting).* |
 
 ---
 
